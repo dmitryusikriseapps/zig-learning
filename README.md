@@ -12,6 +12,7 @@ Exercises for learning [Zig](https://ziglang.org/).
 | NN | Module | Topics |
 |---|---|---|
 | 01 | [basics](core/module_01_basics/docs.md) | primitive and arbitrary-width integers, variables, operators, wrapping and saturating arithmetic, overflow builtins, floats, casts |
+| 02 | [control_flow](core/module_02_control_flow/docs.md) | if/else expressions, switch ranges and lists, while with continue expressions, for over ranges and multiple sequences, labeled loops, blocks and switch, defer, unreachable, noreturn |
 
 ## Layout
 
