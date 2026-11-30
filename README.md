@@ -7,18 +7,35 @@ Exercises for learning [Zig](https://ziglang.org/).
 - Zig `0.17.1`
 - ZLS `0.17.0` (optional, for editor support)
 
+## Modules
+
+| NN | Module | Topics |
+|---|---|---|
+| 01 | [basics](core/module_01_basics/docs.md) | primitive and arbitrary-width integers, variables, operators, wrapping and saturating arithmetic, overflow builtins, floats, casts |
+
 ## Layout
 
-Each task lives in its own folder under `core/`:
+Each module lives in its own folder under `core/`, with one folder per task:
 
 ```
 core/
-  module_01_<topic>/
+  module_NN_<name>/
+    docs.md                 # links to read before and while solving
     tasks/
-      t01_<name>/
-        solution.zig
-        solution_test.zig
+      tNN_<slug>/
+        README.md           # task requirements and docs
+        solution.zig        # stub to implement
+        solution_test.zig   # tests
 ```
+
+## Workflow
+
+1. Read the module's `docs.md`.
+2. Open a task's `README.md`.
+3. Replace every `@panic("TODO")` in `solution.zig` with an implementation.
+4. Run the task's tests until they pass.
+
+Unsolved tasks fail with a `TODO` panic.
 
 ## Usage
 
