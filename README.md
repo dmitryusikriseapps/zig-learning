@@ -18,6 +18,7 @@ Exercises for learning [Zig](https://ziglang.org/).
 | 05 | [arrays_slices_strings](core/module_05_arrays_slices_strings/docs.md) | fixed and multidimensional arrays, ++ and @splat, slices and slicing by length, sentinel-terminated arrays/slices/pointers, std.mem search/split/tokenize, std.ascii, UTF-8 and std.unicode, caller-provided buffers, multiline literals and escapes |
 | 06 | [pointers_memory](core/module_06_pointers_memory/docs.md) | single-item, many-item and optional pointers, array/slice/pointer coercion, alignment, pointer casts and byte views, lifetime and ownership, linked nodes, illegal behavior and build modes |
 | 07 | [allocators_containers](core/module_07_allocators_containers/docs.md) | allocator interface, alloc/free/create/destroy, ownership, ArrayList, hash maps, nested containers, arena, fixed-buffer and buffer-first allocators, allocation-failure testing, SafeAllocator leak reports, managed vs unmanaged |
+| 08 | [comptime_generics](core/module_08_comptime_generics/docs.md) | comptime parameters, blocks and lookup tables, functions returning types, generic containers, anytype and @TypeOf, inline for, inline switch prongs, @compileError |
 
 ## Layout
 
