@@ -20,6 +20,7 @@ Exercises for learning [Zig](https://ziglang.org/).
 | 07 | [allocators_containers](core/module_07_allocators_containers/docs.md) | allocator interface, alloc/free/create/destroy, ownership, ArrayList, hash maps, nested containers, arena, fixed-buffer and buffer-first allocators, allocation-failure testing, SafeAllocator leak reports, managed vs unmanaged |
 | 08 | [comptime_generics](core/module_08_comptime_generics/docs.md) | comptime parameters, blocks and lookup tables, functions returning types, generic containers, anytype and @TypeOf, inline for, inline switch prongs, @compileError |
 | 09 | [reflection_interfaces](core/module_09_reflection_interfaces/docs.md) | @typeInfo, @field, @hasDecl/@hasField, enum reflection, @This, tagged-union and vtable interfaces, @fieldParentPtr, function reflection with @call |
+| 10 | [io_programs](core/module_10_io_programs/docs.md) | std.Io Writer/Reader interfaces, formatted printing and parsing, custom format methods, buffering and flush, files and directories, args and environment, JSON, main with std.process.Init and exit codes |
 
 ## Layout
 
