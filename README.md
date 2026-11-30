@@ -15,6 +15,7 @@ Exercises for learning [Zig](https://ziglang.org/).
 | 02 | [control_flow](core/module_02_control_flow/docs.md) | if/else expressions, switch ranges and lists, while with continue expressions, for over ranges and multiple sequences, labeled loops, blocks and switch, defer, unreachable, noreturn |
 | 03 | [functions_errors_optionals](core/module_03_functions_errors_optionals/docs.md) | functions, pass-by-value parameters, error sets and error unions, try, catch, errdefer, merged and inferred error sets, switching on errors, optionals, orelse, .?, optional and error-union captures |
 | 04 | [structs_enums_unions](core/module_04_structs_enums_unions/docs.md) | structs with methods and default fields, file structs, tuples and destructuring, enums, non-exhaustive enums, tagged unions, pointer captures, packed structs |
+| 05 | [arrays_slices_strings](core/module_05_arrays_slices_strings/docs.md) | fixed and multidimensional arrays, ++ and @splat, slices and slicing by length, sentinel-terminated arrays/slices/pointers, std.mem search/split/tokenize, std.ascii, UTF-8 and std.unicode, caller-provided buffers, multiline literals and escapes |
 
 ## Layout
 
