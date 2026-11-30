@@ -7,18 +7,44 @@ Exercises for learning [Zig](https://ziglang.org/).
 - Zig `0.17.1`
 - ZLS `0.17.0` (optional, for editor support)
 
+## Modules
+
+| NN | Module | Topics |
+|---|---|---|
+| 01 | [basics](core/module_01_basics/docs.md) | primitive and arbitrary-width integers, variables, operators, wrapping and saturating arithmetic, overflow builtins, floats, casts |
+| 02 | [control_flow](core/module_02_control_flow/docs.md) | if/else expressions, switch ranges and lists, while with continue expressions, for over ranges and multiple sequences, labeled loops, blocks and switch, defer, unreachable, noreturn |
+| 03 | [functions_errors_optionals](core/module_03_functions_errors_optionals/docs.md) | functions, pass-by-value parameters, error sets and error unions, try, catch, errdefer, merged and inferred error sets, switching on errors, optionals, orelse, .?, optional and error-union captures |
+| 04 | [structs_enums_unions](core/module_04_structs_enums_unions/docs.md) | structs with methods and default fields, file structs, tuples and destructuring, enums, non-exhaustive enums, tagged unions, pointer captures, packed structs |
+| 05 | [arrays_slices_strings](core/module_05_arrays_slices_strings/docs.md) | fixed and multidimensional arrays, ++ and @splat, slices and slicing by length, sentinel-terminated arrays/slices/pointers, std.mem search/split/tokenize, std.ascii, UTF-8 and std.unicode, caller-provided buffers, multiline literals and escapes |
+| 06 | [pointers_memory](core/module_06_pointers_memory/docs.md) | single-item, many-item and optional pointers, array/slice/pointer coercion, alignment, pointer casts and byte views, lifetime and ownership, linked nodes, illegal behavior and build modes |
+| 07 | [allocators_containers](core/module_07_allocators_containers/docs.md) | allocator interface, alloc/free/create/destroy, ownership, ArrayList, hash maps, nested containers, arena, fixed-buffer and buffer-first allocators, allocation-failure testing, SafeAllocator leak reports, managed vs unmanaged |
+| 08 | [comptime_generics](core/module_08_comptime_generics/docs.md) | comptime parameters, blocks and lookup tables, functions returning types, generic containers, anytype and @TypeOf, inline for, inline switch prongs, @compileError |
+| 09 | [reflection_interfaces](core/module_09_reflection_interfaces/docs.md) | @typeInfo, @field, @hasDecl/@hasField, enum reflection, @This, tagged-union and vtable interfaces, @fieldParentPtr, function reflection with @call |
+| 10 | [io_programs](core/module_10_io_programs/docs.md) | std.Io Writer/Reader interfaces, formatted printing and parsing, custom format methods, buffering and flush, files and directories, args and environment, JSON, main with std.process.Init and exit codes |
+
 ## Layout
 
-Each task lives in its own folder under `core/`:
+Each module lives in its own folder under `core/`, with one folder per task:
 
 ```
 core/
-  module_01_<topic>/
+  module_NN_<name>/
+    docs.md                 # links to read before and while solving
     tasks/
-      t01_<name>/
-        solution.zig
-        solution_test.zig
+      tNN_<slug>/
+        README.md           # task requirements and docs
+        solution.zig        # stub to implement
+        solution_test.zig   # tests
 ```
+
+## Workflow
+
+1. Read the module's `docs.md`.
+2. Open a task's `README.md`.
+3. Replace every `@panic("TODO")` in `solution.zig` with an implementation.
+4. Run the task's tests until they pass.
+
+Unsolved tasks fail with a `TODO` panic.
 
 ## Usage
 
