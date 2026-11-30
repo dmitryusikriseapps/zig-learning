@@ -13,6 +13,7 @@ Exercises for learning [Zig](https://ziglang.org/).
 |---|---|---|
 | 01 | [basics](core/module_01_basics/docs.md) | primitive and arbitrary-width integers, variables, operators, wrapping and saturating arithmetic, overflow builtins, floats, casts |
 | 02 | [control_flow](core/module_02_control_flow/docs.md) | if/else expressions, switch ranges and lists, while with continue expressions, for over ranges and multiple sequences, labeled loops, blocks and switch, defer, unreachable, noreturn |
+| 03 | [functions_errors_optionals](core/module_03_functions_errors_optionals/docs.md) | functions, pass-by-value parameters, error sets and error unions, try, catch, errdefer, merged and inferred error sets, switching on errors, optionals, orelse, .?, optional and error-union captures |
 
 ## Layout
 
