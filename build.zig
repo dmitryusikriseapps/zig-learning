@@ -1,10 +1,15 @@
 const std = @import("std");
+const Translator = @import("translate_c").Translator;
 
 /// Discovers every `core/module_*/tasks/t*/solution_test.zig` and exposes:
 ///   zig build test                         run all task tests
 ///   zig build test -Dmodule=01             run the tests of one module
 ///   zig build test -Dmodule=01 -Dtask=03   run the tests of one task
 ///   zig build check                        compile all task tests without running them
+///
+/// A task folder may contain `c/`: its `*.c` files are compiled into the task
+/// test, `c/` is an include path, libc is linked, and `c/api.h` is translated
+/// with translate-c and importable as `@import("c")`.
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
@@ -44,16 +49,62 @@ pub fn build(b: *std.Build) void {
         while (tasks.next(io) catch |err| std.debug.panic("failed to read {s}: {t}", .{ tasks_path, err })) |task| {
             if (task.kind != .directory or !std.mem.startsWith(u8, task.name, task_prefix)) continue;
 
+            const task_path = b.fmt("{s}/{s}", .{ tasks_path, task.name });
+            b.dependOnDirectoryContents(b.path(task_path));
+
+            const root_module = b.createModule(.{
+                .root_source_file = b.path(b.fmt("{s}/solution_test.zig", .{task_path})),
+                .target = target,
+                .optimize = optimize,
+            });
+            addCSources(b, root_module, task_path, target, optimize);
+
             const task_test = b.addTest(.{
                 .name = b.fmt("{s}-{s}", .{ module.name, task.name }),
-                .root_module = b.createModule(.{
-                    .root_source_file = b.path(b.fmt("{s}/{s}/solution_test.zig", .{ tasks_path, task.name })),
-                    .target = target,
-                    .optimize = optimize,
-                }),
+                .root_module = root_module,
             });
             check_step.dependOn(&task_test.step);
             test_step.dependOn(&b.addRunArtifact(task_test).step);
         }
+    }
+}
+
+/// Adds the C sources, include path, libc and translated `c/api.h` of a task's
+/// `c/` folder to `root_module`. Does nothing when the folder does not exist.
+fn addCSources(
+    b: *std.Build,
+    root_module: *std.Build.Module,
+    task_path: []const u8,
+    target: std.Build.ResolvedTarget,
+    optimize: std.builtin.OptimizeMode,
+) void {
+    const io = b.graph.io;
+    const c_path = b.fmt("{s}/c", .{task_path});
+    var c_dir = b.root.openDir(io, c_path, .{ .iterate = true }) catch return;
+    defer c_dir.close(io);
+    b.dependOnDirectoryContents(b.path(c_path));
+
+    root_module.link_libc = true;
+    root_module.addIncludePath(b.path(c_path));
+
+    var has_api_header = false;
+    var entries = c_dir.iterate();
+    while (entries.next(io) catch |err| std.debug.panic("failed to read {s}: {t}", .{ c_path, err })) |entry| {
+        if (entry.kind != .file) continue;
+        if (std.mem.endsWith(u8, entry.name, ".c")) {
+            root_module.addCSourceFile(.{ .file = b.path(b.fmt("{s}/{s}", .{ c_path, entry.name })) });
+        } else if (std.mem.eql(u8, entry.name, "api.h")) {
+            has_api_header = true;
+        }
+    }
+
+    if (has_api_header) {
+        const translator: Translator = .init(b.dependency("translate_c", .{}), .{
+            .c_source_file = b.path(b.fmt("{s}/api.h", .{c_path})),
+            .target = target,
+            .optimize = optimize,
+        });
+        translator.addIncludePath(b.path(c_path));
+        root_module.addImport("c", translator.mod);
     }
 }

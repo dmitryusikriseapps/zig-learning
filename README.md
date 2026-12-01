@@ -21,6 +21,10 @@ Exercises for learning [Zig](https://ziglang.org/).
 | 08 | [comptime_generics](core/module_08_comptime_generics/docs.md) | comptime parameters, blocks and lookup tables, functions returning types, generic containers, anytype and @TypeOf, inline for, inline switch prongs, @compileError |
 | 09 | [reflection_interfaces](core/module_09_reflection_interfaces/docs.md) | @typeInfo, @field, @hasDecl/@hasField, enum reflection, @This, tagged-union and vtable interfaces, @fieldParentPtr, function reflection with @call |
 | 10 | [io_programs](core/module_10_io_programs/docs.md) | std.Io Writer/Reader interfaces, formatted printing and parsing, custom format methods, buffering and flush, files and directories, args and environment, JSON, main with std.process.Init and exit codes |
+| 11 | [cli_tools](core/module_11_cli_tools/docs.md) | terminal colors and TTY detection, NO_COLOR and CLICOLOR_FORCE, struct-driven flag parsing and help text, subcommands as tagged unions, running child processes, pipes, working directory and environment, std.log filtering and scoped loggers |
+| 12 | [c_interop](core/module_12_c_interop/docs.md) | C type primitives and targets, extern and export functions, variadic functions, C strings and std.mem.span, C pointers, extern structs, unions and enums, callbacks with callconv(.c), opaque handles, ownership across the C boundary, wrapping a C library |
+| 13 | [concurrency](core/module_13_concurrency/docs.md) | std.Thread spawn and join, std.atomic.Value, atomic builtins and compare-and-swap, acquire/release ordering, threadlocal and single-threaded builds, Io.Mutex and Io.Condition, io.async/io.concurrent and futures, Io.Group and Io.Event, cancelation, worker pools on std.Io.Queue |
+| 14 | [data_oriented](core/module_14_data_oriented/docs.md) | bit counting and scanning builtins, byte swaps and bit reversal, packed structs and packed unions with @bitCast, @Vector with @splat, @reduce, @select and @shuffle, std.MultiArrayList and struct-of-arrays, generational handles, std.debug.assert and @branchHint, type construction with @Int, @Struct, @Enum, @Union and @Tuple |
 
 ## Layout
 
@@ -35,6 +39,7 @@ core/
         README.md           # task requirements and docs
         solution.zig        # stub to implement
         solution_test.zig   # tests
+        c/                  # optional: C sources (*.c) and api.h, imported as @import("c")
 ```
 
 ## Workflow
