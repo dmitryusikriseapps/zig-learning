@@ -2,3 +2,4 @@
 zig-out/
 .idea/
 zig-pkg/
+compile_commands.json
