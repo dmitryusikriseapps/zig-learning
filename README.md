@@ -21,6 +21,7 @@ Exercises for learning [Zig](https://ziglang.org/).
 | 08 | [comptime_generics](core/module_08_comptime_generics/docs.md) | comptime parameters, blocks and lookup tables, functions returning types, generic containers, anytype and @TypeOf, inline for, inline switch prongs, @compileError |
 | 09 | [reflection_interfaces](core/module_09_reflection_interfaces/docs.md) | @typeInfo, @field, @hasDecl/@hasField, enum reflection, @This, tagged-union and vtable interfaces, @fieldParentPtr, function reflection with @call |
 | 10 | [io_programs](core/module_10_io_programs/docs.md) | std.Io Writer/Reader interfaces, formatted printing and parsing, custom format methods, buffering and flush, files and directories, args and environment, JSON, main with std.process.Init and exit codes |
+| 11 | [cli_tools](core/module_11_cli_tools/docs.md) | terminal colors and TTY detection, NO_COLOR and CLICOLOR_FORCE, struct-driven flag parsing and help text, subcommands as tagged unions, running child processes, pipes, working directory and environment, std.log filtering and scoped loggers |
 
 ## Layout
 
