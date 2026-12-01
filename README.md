@@ -35,6 +35,7 @@ core/
         README.md           # task requirements and docs
         solution.zig        # stub to implement
         solution_test.zig   # tests
+        c/                  # optional: C sources (*.c) and api.h, imported as @import("c")
 ```
 
 ## Workflow
