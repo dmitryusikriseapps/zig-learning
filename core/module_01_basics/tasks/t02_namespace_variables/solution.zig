@@ -9,11 +9,16 @@ pub var last: u32 = undefined;
 
 /// Adds `amount` to `total`, increments `count`, stores `amount` in `last` and returns the new `total`.
 pub fn record(amount: u32) u64 {
-    _ = amount;
-    @panic("TODO");
+    total += amount;
+    count += 1;
+    last = amount;
+
+    return total;
 }
 
 /// Sets `total` and `count` to `0` and `last` to `undefined`.
 pub fn reset() void {
-    @panic("TODO");
+    total = 0;
+    count = 0;
+    last = undefined;
 }

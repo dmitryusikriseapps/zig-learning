@@ -11,7 +11,8 @@ Divide signed and unsigned integers with each rounding mode Zig offers.
 - `divideCeil(a: i32, b: i32) i32` returns `a / b` rounded toward positive infinity.
 - `remainder(a: i32, b: i32) i32` returns the remainder of `divideTrunc(a, b)`; a non-zero result has the sign of `a`.
 - `modulo(a: i32, b: i32) i32` returns the remainder of `divideFloor(a, b)`; a non-zero result has the sign of `b`.
-- `pagesNeeded(bytes: u64, page_size: u64) u64` returns the number of `page_size`-byte pages needed to hold `bytes` bytes, without overflowing for any `bytes`.
+- `pagesNeeded(bytes: u64, page_size: u64) u64` returns the number of `page_size`-byte pages needed to hold `bytes`
+  bytes, without overflowing for any `bytes`.
 - Callers guarantee `b != 0`, `page_size != 0` and never pass `a == -2_147_483_648` with `b == -1`.
 
 ## Docs

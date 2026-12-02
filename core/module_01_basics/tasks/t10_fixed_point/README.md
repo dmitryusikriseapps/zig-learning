@@ -10,11 +10,13 @@ Implement signed Q16.16 fixed-point arithmetic on top of `i32`.
 - `pub const fraction_bits = 16;` is the number of fractional bits of `Fixed`.
 - `fromInt(value: i16) Fixed` returns `value` as `Fixed`.
 - `toInt(value: Fixed) i16` returns the integer part of `value`, rounded toward negative infinity.
-- `fromFloat(value: f64) Fixed` returns the `Fixed` nearest to `value`, with halfway cases rounded away from zero. Callers guarantee the result fits in `Fixed`.
+- `fromFloat(value: f64) Fixed` returns the `Fixed` nearest to `value`, with halfway cases rounded away from zero.
+  Callers guarantee the result fits in `Fixed`.
 - `toFloat(value: Fixed) f64` returns the exact real value of `value`.
 - `add(a: Fixed, b: Fixed) Fixed` returns `a + b`, clamped to the `Fixed` range.
 - `mul(a: Fixed, b: Fixed) Fixed` returns `a * b` rounded toward negative infinity, clamped to the `Fixed` range.
-- `div(a: Fixed, b: Fixed) Fixed` returns `a / b` rounded toward zero. Callers guarantee `b != 0` and that the result fits in `Fixed`.
+- `div(a: Fixed, b: Fixed) Fixed` returns `a / b` rounded toward zero. Callers guarantee `b != 0` and that the result
+  fits in `Fixed`.
 - No function invokes integer-overflow Illegal Behavior for any allowed input.
 
 ## Docs
