@@ -1,37 +1,37 @@
+const math = @import("std").math;
+
 /// Returns `celsius * 9 / 5 + 32`.
 pub fn celsiusToFahrenheit(celsius: f32) f32 {
-    _ = celsius;
-    @panic("TODO");
+    return celsius * 9 / 5 + 32;
 }
 
 /// Returns the arithmetic mean of `a`, `b` and `c`.
 pub fn mean3(a: i32, b: i32, c: i32) f64 {
-    _ = a;
-    _ = b;
-    _ = c;
-    @panic("TODO");
+    const aF: f64 = @floatFromInt(a);
+    const bF: f64 = @floatFromInt(b);
+    const cF: f64 = @floatFromInt(c);
+
+    return (aF + bF + cF) / 3;
 }
 
 /// Returns `value` rounded to the nearest integer, with halfway cases rounded away from zero.
 pub fn roundToInt(value: f64) i64 {
-    _ = value;
-    @panic("TODO");
+    return @round(value);
 }
 
 /// Returns `value` minus its integer part.
 pub fn fractionalPart(value: f64) f64 {
-    _ = value;
-    @panic("TODO");
+    return value - @trunc(value);
 }
 
 /// Returns whether `value` is NaN.
 pub fn isNotANumber(value: f64) bool {
-    _ = value;
-    @panic("TODO");
+    return math.isNan(value);
 }
 
 /// Returns the `f16` nearest to `value`.
 pub fn toHalf(value: f64) f16 {
-    _ = value;
-    @panic("TODO");
+    const half: f16 = @floatCast(value);
+
+    return half;
 }

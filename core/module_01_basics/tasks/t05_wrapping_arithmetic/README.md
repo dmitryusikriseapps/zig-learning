@@ -10,7 +10,8 @@ Compute ticket counters and FNV-1a hashes with arithmetic that wraps around on o
 - `previousTicket(ticket: u8) u8` returns `ticket - 1`; `0` is preceded by `255`.
 - `negate(value: i8) i8` returns `-value`; the negation of `-128` is `-128`.
 - `fnv1aStep(hash: u32, byte: u8) u32` returns `(hash XOR byte) * 16777619` modulo 2^32.
-- `fnv1a3(a: u8, b: u8, c: u8) u32` returns the 32-bit FNV-1a hash of the bytes `a`, `b`, `c`, starting from the offset basis `2166136261` and applying `fnv1aStep` once per byte.
+- `fnv1a3(a: u8, b: u8, c: u8) u32` returns the 32-bit FNV-1a hash of the bytes `a`, `b`, `c`, starting from the offset
+  basis `2166136261` and applying `fnv1aStep` once per byte.
 - No function invokes integer-overflow Illegal Behavior for any input.
 
 ## Docs
