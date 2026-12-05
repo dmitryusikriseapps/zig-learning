@@ -7,11 +7,11 @@ pub fn countPrimesBelow(limit: u32) u32 {
     var count: u32 = 0;
 
     outer: for (2..limit) |iv| {
-        var isPrime: bool = false;
+        var is_prime: bool = false;
 
         for (2..iv) |jv| {
             if (iv % jv == 0) {
-                isPrime = true;
+                is_prime = true;
                 continue :outer;
             }
         }

@@ -8,9 +8,9 @@ pub const fraction_bits = 16;
 
 /// Returns `value` as `Fixed`.
 pub fn fromInt(value: i16) Fixed {
-    const valueF: Fixed = @as(Fixed, value);
+    const value_f: Fixed = @as(Fixed, value);
 
-    return valueF << fraction_bits;
+    return value_f << fraction_bits;
 }
 
 /// Returns the integer part of `value`, rounded toward negative infinity.
@@ -20,17 +20,17 @@ pub fn toInt(value: Fixed) i16 {
 
 /// Returns the `Fixed` nearest to `value`, with halfway cases rounded away from zero.
 pub fn fromFloat(value: f64) Fixed {
-    const valueM: f64 = value * 65536.0;
-    const valueR: f64 = @round(valueM);
+    const value_m: f64 = value * 65536.0;
+    const value_r: f64 = @round(value_m);
 
-    return @intFromFloat(valueR);
+    return @intFromFloat(value_r);
 }
 
 /// Returns the exact real value of `value`.
 pub fn toFloat(value: Fixed) f64 {
-    const valueF: f64 = @floatFromInt(value);
+    const value_f: f64 = @floatFromInt(value);
 
-    return valueF / 65536.0;
+    return value_f / 65536.0;
 }
 
 /// Returns `a + b`, clamped to the `Fixed` range.

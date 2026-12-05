@@ -2,13 +2,13 @@ const math = @import("std").math;
 
 /// Returns the sum of the decimal digits of `value`.
 pub fn digitSum(value: u64) u32 {
-    var valueCopy: u64 = value;
+    var value_copy: u64 = value;
     var sum: u32 = 0;
 
-    while (valueCopy > 0) {
-        const digit: u32 = @intCast(valueCopy % 10);
+    while (value_copy > 0) {
+        const digit: u32 = @intCast(value_copy % 10);
         sum += digit;
-        valueCopy = valueCopy / 10;
+        value_copy = value_copy / 10;
     }
 
     return sum;
@@ -24,16 +24,16 @@ pub fn gcd(a: u64, b: u64) u64 {
         return 0;
     }
 
-    var aCopy: u64 = a;
-    var bCopy: u64 = b;
+    var a_copy: u64 = a;
+    var b_copy: u64 = b;
 
-    while (bCopy != 0) {
-        const bCopyNext: u64 = aCopy % bCopy;
-        aCopy = bCopy;
-        bCopy = bCopyNext;
+    while (b_copy != 0) {
+        const b_copy_next: u64 = a_copy % b_copy;
+        a_copy = b_copy;
+        b_copy = b_copy_next;
     }
 
-    return aCopy;
+    return a_copy;
 }
 
 /// Returns the number of Collatz steps needed to reach `1` from `start`. Callers guarantee `start >= 1`.
@@ -56,13 +56,13 @@ pub fn collatzSteps(start: u64) u32 {
 
 /// Returns `value` with its decimal digits reversed.
 pub fn reverseDigits(value: u32) u64 {
-    var valueCopy: u32 = value;
+    var value_copy: u32 = value;
     var reversed: u64 = 0;
 
-    while (valueCopy > 0) {
-        const digit: u32 = @intCast(valueCopy % 10);
+    while (value_copy > 0) {
+        const digit: u32 = @intCast(value_copy % 10);
         reversed = reversed * 10 + digit;
-        valueCopy = valueCopy / 10;
+        value_copy = value_copy / 10;
     }
 
     return reversed;

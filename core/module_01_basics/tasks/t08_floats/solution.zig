@@ -7,11 +7,11 @@ pub fn celsiusToFahrenheit(celsius: f32) f32 {
 
 /// Returns the arithmetic mean of `a`, `b` and `c`.
 pub fn mean3(a: i32, b: i32, c: i32) f64 {
-    const aF: f64 = @floatFromInt(a);
-    const bF: f64 = @floatFromInt(b);
-    const cF: f64 = @floatFromInt(c);
+    const a_f: f64 = @floatFromInt(a);
+    const b_f: f64 = @floatFromInt(b);
+    const c_f: f64 = @floatFromInt(c);
 
-    return (aF + bF + cF) / 3;
+    return (a_f + b_f + c_f) / 3;
 }
 
 /// Returns `value` rounded to the nearest integer, with halfway cases rounded away from zero.
