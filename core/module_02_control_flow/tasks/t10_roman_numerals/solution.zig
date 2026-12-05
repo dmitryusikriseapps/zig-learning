@@ -14,22 +14,22 @@ pub fn romanDigitValue(c: u8) u16 {
 
 /// Returns the value of the canonical Roman numeral `text`. Callers guarantee `text` is canonical.
 pub fn romanToInt(text: []const u8) u16 {
-    var last = romanDigitValue(text[text.len - 1]);
-    var int: u16 = 0;
+    var last: u16 = 0;
+    var total: u16 = 0;
 
     for (text, 0..) |_, i| {
         const cur = romanDigitValue(text[text.len - i - 1]);
 
         if (cur < last) {
-            int -= cur;
+            total -= cur;
         } else {
-            int += cur;
+            total += cur;
         }
 
         last = cur;
     }
 
-    return int;
+    return total;
 }
 
 /// Returns the length of the canonical Roman numeral for `value`. Callers guarantee `1 <= value <= 3999`.
@@ -39,9 +39,9 @@ pub fn romanLength(value: u16) usize {
     var total: usize = 0;
     var value_copy = value;
 
-    while (value_copy > 0) {
+    while (value_copy > 0) : (value_copy /= 10) {
         const v = value_copy % 10;
-        
+
         total += switch (v) {
             0 => 0,
             1...3 => v,
@@ -49,8 +49,6 @@ pub fn romanLength(value: u16) usize {
             5...8 => v - 4,
             else => unreachable,
         };
-        
-        value_copy /= 10;
     }
 
     return total;

@@ -20,5 +20,5 @@ pub fn absDiff(a: u32, b: u32) u32 {
 
 /// Returns whether `year` is a Gregorian leap year.
 pub fn isLeapYear(year: u32) bool {
-    return (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0);
+    return (year % 4 == 0 and year % 100 != 0) or year % 400 == 0;
 }

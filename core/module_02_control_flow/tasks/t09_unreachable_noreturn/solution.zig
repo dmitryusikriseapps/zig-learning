@@ -9,40 +9,23 @@ pub fn daysUntilWeekend(day: u3) u3 {
 /// Returns the value of the hexadecimal digit `c`.
 pub fn hexDigitValue(c: u8) u4 {
     return switch (c) {
-        '0' => 0,
-        '1' => 1,
-        '2' => 2,
-        '3' => 3,
-        '4' => 4,
-        '5' => 5,
-        '6' => 6,
-        '7' => 7,
-        '8' => 8,
-        '9' => 9,
-        'A', 'a' => 10,
-        'B', 'b' => 11,
-        'C', 'c' => 12,
-        'D', 'd' => 13,
-        'E', 'e' => 14,
-        'F', 'f' => 15,
+        '0'...'9' => @intCast(c - '0'),
+        'a'...'f' => @intCast(c - 'a' + 10),
+        'A'...'F' => @intCast(c - 'A' + 10),
         else => unreachable,
     };
 }
 
 /// Returns the smallest divisor of `n` greater than `1`. Callers guarantee `n >= 2`.
 pub fn smallestFactor(n: u32) u32 {
-    if (n < 2) {
-        unreachable;
-    }
-    
+    if (n < 2) unreachable;
+
     var div: u32 = 2;
 
-    while (@as(u64, div) * div <= n) {
+    while (@as(u64, div) * div <= n) : (div += 1) {
         if (n % div == 0) {
             return div;
         }
-
-        div += 1;
     }
 
     return n;

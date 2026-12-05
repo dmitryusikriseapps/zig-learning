@@ -6,12 +6,9 @@ pub fn countPrimesBelow(limit: u32) u32 {
 
     var count: u32 = 0;
 
-    outer: for (2..limit) |iv| {
-        var is_prime: bool = false;
-
-        for (2..iv) |jv| {
-            if (iv % jv == 0) {
-                is_prime = true;
+    outer: for (2..limit) |n| {
+        for (2..n) |d| {
+            if (n % d == 0) {
                 continue :outer;
             }
         }
@@ -26,12 +23,8 @@ pub fn countPrimesBelow(limit: u32) u32 {
 pub fn firstPairStart(values: []const i32, target: i32) usize {
     var start: usize = values.len;
 
-    if (start < 2) {
-        return start;
-    }
-
     outer: for (values, 0..) |iv, i| {
-        for (i..values.len) |j| {
+        for (i + 1..values.len) |j| {
             if (@as(i64, iv) + values[j] == target) {
                 start = i;
                 break :outer;

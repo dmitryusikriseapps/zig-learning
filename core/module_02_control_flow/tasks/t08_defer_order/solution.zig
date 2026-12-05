@@ -36,7 +36,7 @@ pub fn earlyReturn(value: u16) u32 {
     defer appendDigit(9);
 
     if (value == 0) {
-        return value;
+        return 0;
     } else {
         defer appendDigit(8);
         appendDigit(1);
@@ -47,8 +47,7 @@ pub fn earlyReturn(value: u16) u32 {
 
 /// Runs `count` iterations that each defer `1` and append `2`.
 pub fn loopDefer(count: u3) void {
-    for (0..count) |value| {
-        _ = value;
+    for (0..count) |_| {
         defer appendDigit(1);
         appendDigit(2);
     }

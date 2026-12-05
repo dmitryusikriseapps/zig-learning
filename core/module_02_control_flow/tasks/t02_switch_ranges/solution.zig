@@ -13,9 +13,9 @@ pub fn letterGrade(score: u7) u8 {
 /// Returns `'d'`, `'l'`, `'u'`, `'s'` or `'o'` for digits, lowercase letters, uppercase letters, whitespace and other bytes.
 pub fn charClass(c: u8) u8 {
     return switch (c) {
-        '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' => 'd',
-        'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z' => 'l',
-        'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z' => 'u',
+        '0'...'9' => 'd',
+        'a'...'z' => 'l',
+        'A'...'Z' => 'u',
         ' ', '\t', '\n', '\r' => 's',
         else => 'o',
     };

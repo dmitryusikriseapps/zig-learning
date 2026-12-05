@@ -64,7 +64,7 @@ test "romanLength of mixed places" {
 //     try std.testing.expect(!solution.isCanonicalRoman("A"));
 //     try std.testing.expect(!solution.isCanonicalRoman("X I"));
 // }
-// 
+//
 // test "isCanonicalRoman rejects non-canonical forms" {
 //     try std.testing.expect(!solution.isCanonicalRoman("IIII"));
 //     try std.testing.expect(!solution.isCanonicalRoman("IC"));
@@ -75,7 +75,7 @@ test "romanLength of mixed places" {
 //     try std.testing.expect(!solution.isCanonicalRoman("MCMC"));
 //     try std.testing.expect(!solution.isCanonicalRoman("IVX"));
 // }
-// 
+//
 // test "isCanonicalRoman rejects values above 3999" {
 //     try std.testing.expect(!solution.isCanonicalRoman("MMMM"));
 //     try std.testing.expect(!solution.isCanonicalRoman("MMMMCMXCIX"));
