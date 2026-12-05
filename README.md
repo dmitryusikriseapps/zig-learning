@@ -59,3 +59,29 @@ zig build test -Dmodule=01            # run tests of one module
 zig build test -Dmodule=01 -Dtask=03  # run tests of one task
 zig build check                       # compile all tests without running them
 ```
+
+## Formatting
+
+Code is formatted with the official formatter, `zig fmt`, which ships with the compiler and has
+no options to configure:
+
+```sh
+zig fmt core/                                       # format every .zig file in place
+zig fmt core/module_02_control_flow/                # format one module
+zig fmt --check core/                               # list unformatted files, exit 1 if any
+```
+
+ZLS runs the same formatter, so enabling format-on-save in the editor keeps files formatted.
+A trailing comma after the last item of a list makes `zig fmt` put each item on its own line;
+without it, the list is joined onto one line, however long that line gets.
+
+## Review
+
+The Claude Code skill in `.claude/skills/zig-review/` reviews solved tasks: `zig fmt`, naming
+conventions, use of features from later modules, and possible simplifications.
+
+```sh
+/zig-review           # solutions changed on the current branch
+/zig-review 02        # one module
+/zig-review 02 07     # one task
+```
