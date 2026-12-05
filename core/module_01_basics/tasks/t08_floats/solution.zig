@@ -31,7 +31,5 @@ pub fn isNotANumber(value: f64) bool {
 
 /// Returns the `f16` nearest to `value`.
 pub fn toHalf(value: f64) f16 {
-    const half: f16 = @floatCast(value);
-
-    return half;
+    return @floatCast(value);
 }

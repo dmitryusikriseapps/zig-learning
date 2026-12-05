@@ -5,16 +5,12 @@ pub fn lowByte(value: u32) u8 {
 
 /// Returns `value` as `u16`. Callers guarantee `value` fits in `u16`.
 pub fn narrow(value: u64) u16 {
-    const v_nar: u16 = @intCast(value);
-
-    return v_nar;
+    return @intCast(value);
 }
 
 /// Returns the `i16` with the same bit pattern as `value`.
 pub fn asSigned(value: u16) i16 {
-    const v_sign: i16 = @bitCast(value);
-
-    return v_sign;
+    return @bitCast(value);
 }
 
 /// Returns the IEEE-754 bit pattern of `value`.
@@ -29,14 +25,10 @@ pub fn fromFloatBits(bits: u32) f32 {
 
 /// Returns `1` for `true` and `0` for `false`.
 pub fn boolToBit(flag: bool) u1 {
-    return @bitCast(flag);
+    return @intFromBool(flag);
 }
 
 /// Returns the number of `true` arguments.
 pub fn countTrue(a: bool, b: bool, c: bool) u2 {
-    const a_true: u1 = @bitCast(a);
-    const b_true: u1 = @bitCast(b);
-    const c_true: u1 = @bitCast(c);
-
-    return @as(u2, a_true) + b_true + c_true;
+    return @as(u2, @intFromBool(a)) + @intFromBool(b) + @intFromBool(c);
 }
