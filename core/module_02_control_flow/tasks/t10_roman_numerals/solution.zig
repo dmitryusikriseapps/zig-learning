@@ -1,19 +1,57 @@
 /// Returns the value of the Roman digit `c`, or `0` for any other byte.
 pub fn romanDigitValue(c: u8) u16 {
-    _ = c;
-    @panic("TODO");
+    return switch (c) {
+        'I' => 1,
+        'V' => 5,
+        'X' => 10,
+        'L' => 50,
+        'C' => 100,
+        'D' => 500,
+        'M' => 1000,
+        else => 0,
+    };
 }
 
 /// Returns the value of the canonical Roman numeral `text`. Callers guarantee `text` is canonical.
 pub fn romanToInt(text: []const u8) u16 {
-    _ = text;
-    @panic("TODO");
+    var last: u16 = 0;
+    var total: u16 = 0;
+
+    for (text, 0..) |_, i| {
+        const cur = romanDigitValue(text[text.len - i - 1]);
+
+        if (cur < last) {
+            total -= cur;
+        } else {
+            total += cur;
+        }
+
+        last = cur;
+    }
+
+    return total;
 }
 
 /// Returns the length of the canonical Roman numeral for `value`. Callers guarantee `1 <= value <= 3999`.
 pub fn romanLength(value: u16) usize {
-    _ = value;
-    @panic("TODO");
+    if (value < 1 or value > 3999) unreachable;
+
+    var total: usize = 0;
+    var value_copy = value;
+
+    while (value_copy > 0) : (value_copy /= 10) {
+        const v = value_copy % 10;
+
+        total += switch (v) {
+            0 => 0,
+            1...3 => v,
+            4, 9 => 2,
+            5...8 => v - 4,
+            else => unreachable,
+        };
+    }
+
+    return total;
 }
 
 /// Returns whether `text` is the canonical Roman numeral of a value in `1...3999`.
