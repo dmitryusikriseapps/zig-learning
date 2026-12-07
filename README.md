@@ -85,3 +85,14 @@ conventions, use of features from later modules, and possible simplifications.
 /zig-review 02        # one module
 /zig-review 02 07     # one task
 ```
+
+## Cheat sheets
+
+A solved module can get a `cheatsheet.md` next to its `docs.md`. It is a quick reference to every
+language construct, builtin and std API the module uses, plus closely related essentials, with each
+fact checked against Zig `0.17.1`. The skill in `.claude/skills/zig-cheatsheet/` writes or updates
+one:
+
+```sh
+/zig-cheatsheet 01    # writes core/module_01_basics/cheatsheet.md
+```
