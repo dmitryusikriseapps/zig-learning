@@ -34,15 +34,7 @@ pub fn readingOrNull(raw: u16) ?i16 {
 
 /// Returns `readSensor(raw)`, `3000` for `error.OutOfRange` or `-1000` for `error.Disconnected`.
 pub fn readingClamped(raw: u16) i16 {
-    const res = readSensor(raw);
-
-    if (res == SensorError.OutOfRange) {
-        return 3000;
-    } else if (res == SensorError.Disconnected) {
-        return -1000;
-    }
-
-    return res catch unreachable;
+    return readSensor(raw) catch |err| if (err == SensorError.OutOfRange) 3000 else -1000;
 }
 
 /// Returns `readSensor(raw)`. Callers guarantee `raw` is in `0..=4000`.

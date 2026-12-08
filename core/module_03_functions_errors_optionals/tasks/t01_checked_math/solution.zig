@@ -27,7 +27,12 @@ pub fn checkedMul(a: i32, b: i32) MathError!i32 {
 /// Returns `a / b` rounded toward zero, `error.DivisionByZero` when `b == 0`,
 /// or `error.Overflow` when the result does not fit in `i32`.
 pub fn checkedDiv(a: i32, b: i32) MathError!i32 {
-    return if (b == 0) MathError.DivisionByZero else if (a == math.minInt(i32) and b == -1) MathError.Overflow else @divTrunc(a, b);
+    return if (b == 0)
+        MathError.DivisionByZero
+    else if (a == math.minInt(i32) and b == -1)
+        MathError.Overflow
+    else
+        @divTrunc(a, b);
 }
 
 /// Returns `base` raised to `exponent`, or `error.Overflow` as soon as an intermediate product does not fit in `i32`.

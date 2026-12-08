@@ -26,41 +26,43 @@ pub fn findEquals(line: []const u8) ?usize {
     return null;
 }
 
-// Returns start and end indexes of trimmed substring.
-fn trim(line: []const u8, start: usize, end: usize) [2]?usize {
-    var start_i: ?usize = null;
+// Returns the index of the first byte other than `' '` in `line` from `start` to `end`, or `null`.
+fn trimStart(line: []const u8, start: usize, end: usize) ?usize {
+    for (start..end) |i| {
+        if (line[i] != ' ') {
+            return i;
+        }
+    }
+
+    return null;
+}
+
+// Returns the index of the last byte other than `' '` in `line` from `start` to `end`, or `null`.
+fn trimEnd(line: []const u8, start: usize, end: usize) ?usize {
     var end_i: ?usize = null;
 
-    // Look for start and end indexes of `trimmed` substring in `line`
     for (start..end) |i| {
-        const c = line[i];
-
-        if (c != ' ') {
-            if (start_i == null) {
-                start_i = i;
-            }
-
+        if (line[i] != ' ') {
             end_i = i;
         }
     }
 
-    return .{ start_i, end_i };
+    return end_i;
 }
 
 /// Returns whether the key of `line` equals `key`.
 pub fn keyMatches(line: []const u8, key: []const u8) ConfigError!bool {
     const equals_i = findEquals(line) orelse return ConfigError.MissingEquals;
-    const trimmed = trim(line, 0, equals_i);
-    const key_start_i = trimmed[0] orelse return ConfigError.EmptyKey;
-    const key_end_i = trimmed[1].?;
+    const key_start_i = trimStart(line, 0, equals_i) orelse return ConfigError.EmptyKey;
+    const key_end_i = trimEnd(line, 0, equals_i).?;
     const key_len = key_end_i - key_start_i + 1;
 
     if (key_len != key.len) {
         return false;
     }
 
-    for (key_start_i..key_end_i + 1, 0..key.len) |i, j| {
-        if (line[i] != key[j]) {
+    for (key_start_i..key_end_i + 1, key) |i, c| {
+        if (line[i] != c) {
             return false;
         }
     }
@@ -78,13 +80,9 @@ fn checkEmpty(line: []const u8, start: usize, end: usize) bool {
     return true;
 }
 
-fn checkLine(line: []const u8, equalsIndex: usize) ConfigError!void {
-    if (equalsIndex == line.len) {
-        return ConfigError.EmptyValue;
-    }
-
-    const key_empty = checkEmpty(line, 0, equalsIndex);
-    const value_empty = checkEmpty(line, equalsIndex + 1, line.len);
+fn checkLine(line: []const u8, equals_index: usize) ConfigError!void {
+    const key_empty = checkEmpty(line, 0, equals_index);
+    const value_empty = checkEmpty(line, equals_index + 1, line.len);
 
     if (key_empty) {
         return ConfigError.EmptyKey;
@@ -101,9 +99,9 @@ pub fn numberValue(line: []const u8) ConfigError!u32 {
 
     try checkLine(line, equals_i);
 
-    const trimmed = trim(line, equals_i + 1, line.len);
-    const value_start_i = trimmed[0] orelse return ConfigError.EmptyValue;
-    const value_end_i = trimmed[1].?;
+    const value_start_i = trimStart(line, equals_i + 1, line.len) orelse
+        return ConfigError.EmptyValue;
+    const value_end_i = trimEnd(line, equals_i + 1, line.len).?;
 
     var value: u32 = 0;
 
@@ -118,7 +116,7 @@ pub fn numberValue(line: []const u8) ConfigError!u32 {
                     return ConfigError.Overflow;
                 }
 
-                const add_ov = @addWithOverflow(mul_ov[0], @as(u32, c - '0'));
+                const add_ov = @addWithOverflow(mul_ov[0], c - '0');
 
                 if (add_ov[1] != 0) {
                     return ConfigError.Overflow;
@@ -136,20 +134,17 @@ pub fn numberValue(line: []const u8) ConfigError!u32 {
 const true_value = "true";
 const false_value = "false";
 
-fn checkBoolValue(line: []const u8, start: usize, end: usize, boolStr: []const u8) bool {
+fn checkBoolValue(line: []const u8, start: usize, end: usize, bool_str: []const u8) bool {
     const value_len = end - start;
 
-    if (value_len != boolStr.len) {
+    if (value_len != bool_str.len) {
         return false;
     }
 
-    var position: usize = 0;
-
-    for (start..end) |i| {
-        if (line[i] != boolStr[position]) {
+    for (start..end, bool_str) |i, c| {
+        if (line[i] != c) {
             return false;
         }
-        position += 1;
     }
 
     return true;
@@ -161,9 +156,9 @@ pub fn boolValue(line: []const u8) ConfigError!bool {
 
     try checkLine(line, equals_i);
 
-    const trimmed = trim(line, equals_i + 1, line.len);
-    const value_start_i = trimmed[0] orelse return ConfigError.EmptyValue;
-    const value_end_i = trimmed[1].?;
+    const value_start_i = trimStart(line, equals_i + 1, line.len) orelse
+        return ConfigError.EmptyValue;
+    const value_end_i = trimEnd(line, equals_i + 1, line.len).?;
 
     const is_true = checkBoolValue(line, value_start_i, value_end_i + 1, true_value);
     const is_false = checkBoolValue(line, value_start_i, value_end_i + 1, false_value);
@@ -173,7 +168,7 @@ pub fn boolValue(line: []const u8) ConfigError!bool {
 
 /// Returns `null` when the key of `line` is not `key`, otherwise `numberValue(line)`.
 pub fn lookupNumber(line: []const u8, key: []const u8) ConfigError!?u32 {
-    return if (try keyMatches(line, key) == false) null else try numberValue(line);
+    return if (!try keyMatches(line, key)) null else try numberValue(line);
 }
 
 /// Returns `lookupNumber(line, key)`, or `default` when it returns `null` or any error.

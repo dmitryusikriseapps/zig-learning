@@ -1,8 +1,6 @@
 /// Errors returned while parsing decimal numbers.
 pub const ParseError = error{ Empty, InvalidCharacter, Overflow };
 
-const max_value: u16 = 65535;
-
 /// Returns the value of the decimal digit `c`, or `error.InvalidCharacter`.
 pub fn parseDigit(c: u8) error{InvalidCharacter}!u4 {
     return switch (c) {
@@ -20,13 +18,13 @@ pub fn parseU16(text: []const u8) ParseError!u16 {
     var res: u16 = 0;
 
     for (text) |c| {
+        const parsed_digit = try parseDigit(c);
         const ov_mul = @mulWithOverflow(res, 10);
 
         if (ov_mul[1] != 0) {
             return ParseError.Overflow;
         }
 
-        const parsed_digit = try parseDigit(c);
         const ov_add = @addWithOverflow(ov_mul[0], parsed_digit);
 
         if (ov_add[1] != 0) {

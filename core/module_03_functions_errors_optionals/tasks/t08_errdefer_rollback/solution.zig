@@ -56,7 +56,6 @@ pub fn openAndReserve(bytes: u64) ResourceError!void {
     try openFile();
     errdefer closeFile();
     try reserve(bytes);
-    errdefer release(bytes);
 }
 
 /// Calls `openAndReserve(bytes_each)` `count` times; on error leaves all counters unchanged.

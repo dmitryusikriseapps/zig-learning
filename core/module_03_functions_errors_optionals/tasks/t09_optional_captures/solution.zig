@@ -12,10 +12,10 @@ pub fn start(text: []const u8) void {
 
 /// Returns the next unread byte and advances, or `null` at the end of `input`.
 pub fn nextByte() ?u8 {
-    if (position < input.len) {
+    if (peekByte()) |b| {
         defer position += 1;
 
-        return input[position];
+        return b;
     } else {
         return null;
     }
@@ -29,8 +29,8 @@ pub fn peekByte() ?u8 {
 /// Returns the next digit and advances, `null` at the end of `input`,
 /// or `error.InvalidCharacter` without advancing when the next byte is not a digit.
 pub fn nextDigit() error{InvalidCharacter}!?u4 {
-    if (position < input.len) {
-        return switch (input[position]) {
+    if (peekByte()) |b| {
+        return switch (b) {
             '0'...'9' => |d| {
                 defer position += 1;
 

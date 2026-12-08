@@ -1,8 +1,12 @@
-pub const ValidationError = error{ TooShort, TooLong, MissingDigit, MissingUppercase, ContainsSpace };
-
 /// Returns `error.TooShort` for fewer than 8 bytes or `error.TooLong` for more than 64 bytes.
 pub fn checkLength(password: []const u8) !void {
-    return if (password.len < 8) return ValidationError.TooShort else if (password.len > 64) return ValidationError.TooLong;
+    if (password.len < 8) {
+        return error.TooShort;
+    }
+
+    if (password.len > 64) {
+        return error.TooLong;
+    }
 }
 
 /// Returns `error.MissingDigit` when `password` contains no decimal digit.
@@ -16,8 +20,8 @@ pub fn checkHasDigit(password: []const u8) !void {
         }
     }
 
-    if (has_digit == false) {
-        return ValidationError.MissingDigit;
+    if (!has_digit) {
+        return error.MissingDigit;
     }
 }
 
@@ -32,8 +36,8 @@ pub fn checkHasUppercase(password: []const u8) !void {
         }
     }
 
-    if (has_uppercase == false) {
-        return ValidationError.MissingUppercase;
+    if (!has_uppercase) {
+        return error.MissingUppercase;
     }
 }
 
@@ -41,7 +45,7 @@ pub fn checkHasUppercase(password: []const u8) !void {
 pub fn checkNoSpaces(password: []const u8) !void {
     for (password) |d| {
         if (d == ' ') {
-            return ValidationError.ContainsSpace;
+            return error.ContainsSpace;
         }
     }
 }

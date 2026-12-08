@@ -46,17 +46,8 @@ pub fn recover(result: AppError!u32) FatalError!u32 {
 
 /// Returns the error of `a`, else the error of `b`, else `null`.
 pub fn firstError(a: AppError!void, b: AppError!void) ?AppError {
-    var err: ?AppError = null;
+    a catch |e| return e;
+    b catch |e| return e;
 
-    a catch |e| {
-        err = e;
-    };
-
-    b catch |e| {
-        if (err == null) {
-            err = e;
-        }
-    };
-
-    return err;
+    return null;
 }
