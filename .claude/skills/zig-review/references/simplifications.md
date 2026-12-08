@@ -1,8 +1,11 @@
-# Simplification checklist
+# Shortcut checklist
 
-Each item only applies when the simpler form is in scope for the task (see `scope.md`), and the task
-doesn't ask to practice the longer form. Module and task numbers are where the simpler form is
-introduced.
+Shortcuts that come from using a language feature better. Each item only applies when the shorter
+form is in scope for the task (see `scope.md`), and the task doesn't ask to practice the longer
+form. Module and task numbers are where the shorter form is introduced.
+
+None of these is a license to change the algorithm: the loop, the order of steps and the split into
+functions stay as the user wrote them (see "What the review is for" in `SKILL.md`).
 
 ## Typing and casts
 
@@ -40,9 +43,6 @@ introduced.
 ## Switch
 
 - Prongs with identical bodies → one prong with a list `'a', 'e' =>` or a range `'0'...'9'`.
-- A labeled-switch state machine where every state repeats the same prologue (end-of-input check,
-  reading the next byte) → hoist the shared part, or restructure the states so the duplication goes
-  away.
 - `else => unreachable` vs. listing the remaining values: on an integer type, prefer the prongs that
   state the real domain and keep `else => unreachable` only for values the caller guarantees can't
   occur (02/t09).
@@ -57,19 +57,29 @@ introduced.
   `: (i += 1)` (02/t03).
 - `break :label` / `continue :label` targeting the innermost loop → drop the label. A label that's
   still used by another `break` stays.
-- A flag variable set inside a loop and checked after it → `break` with a value from a labeled block
-  (02/t07) or a `for`/`while` `else` branch (the `while` and `for` sections linked from module 02's
-  `docs.md`).
 
 ## Blocks and functions
 
 - A labeled block that only wraps one expression (`blk: { break :blk x; }`) → `x`.
 - A labeled block that only combines conditions with `break :blk true/false` → one boolean
   expression (unless the task practices labeled blocks).
-- Duplicated logic across functions in the same file → a small private helper function. Keep public
-  API names as given by the stub.
 - Variables declared far from their first use, or wider in scope than needed → move closer.
 - Dead code: unreachable branches, computed-but-unused values, leftover debug code.
+
+## Errors and optionals (module 03)
+
+- An error union compared with `==` (`if (res == error.X)`), followed by `res catch unreachable` →
+  `catch |err|` with an `if` or `switch` on `err` (03/t04, `switch` on errors 03/t07).
+- A flag or optional variable filled in a `catch` block and returned later → `x catch |e| return e;`
+  or `catch null`, `orelse` (03/t02, 03/t04).
+- `try f() == false` → `!try f()`.
+- `return if (c) return a else …` → plain `if (c) return a;` statements: `return` inside a `return`
+  expression.
+- An explicit error set declared only to spell `Set.Name` in functions whose error sets are inferred
+  → `error.Name` (03/t06).
+- `errdefer` after the last `try` of a function: it can never run.
+- `if (i < s.len) … s[i]` where a function returning `?T` already does that check → `if (f()) |v|`
+  (03/t09), when the README asks for captures.
 
 ## Things the compiler already catches
 
