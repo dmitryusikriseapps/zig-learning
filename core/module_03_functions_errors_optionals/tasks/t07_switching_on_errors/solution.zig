@@ -12,31 +12,51 @@ pub const AppError = NetworkError || FatalError;
 
 /// Returns the process exit code for `err`.
 pub fn exitCode(err: AppError) u8 {
-    _ = &err;
-    @panic("TODO");
+    return switch (err) {
+        AppError.Timeout => 10,
+        AppError.ConnectionRefused => 11,
+        AppError.HostUnreachable => 12,
+        AppError.FileNotFound => 20,
+        AppError.AccessDenied => 21,
+        AppError.OutOfMemory => 30,
+    };
 }
 
 /// Returns whether the operation that failed with `err` may be retried.
 pub fn isRetryable(err: AppError) bool {
-    _ = &err;
-    @panic("TODO");
+    return err == AppError.Timeout or err == AppError.ConnectionRefused;
 }
 
 /// Returns `0` on success, otherwise the exit code of the error.
 pub fn codeOf(result: AppError!void) u8 {
-    _ = &result;
-    @panic("TODO");
+    result catch |e| {
+        return exitCode(e);
+    };
+
+    return 0;
 }
 
 /// Returns the payload of `result`, `0` for every `NetworkError`, and propagates every `FatalError`.
 pub fn recover(result: AppError!u32) FatalError!u32 {
-    _ = &result;
-    @panic("TODO");
+    return result catch |err| switch (err) {
+        AppError.Timeout, AppError.ConnectionRefused, AppError.HostUnreachable => 0,
+        AppError.FileNotFound, AppError.AccessDenied, AppError.OutOfMemory => |e| return e,
+    };
 }
 
 /// Returns the error of `a`, else the error of `b`, else `null`.
 pub fn firstError(a: AppError!void, b: AppError!void) ?AppError {
-    _ = &a;
-    _ = &b;
-    @panic("TODO");
+    var err: ?AppError = null;
+
+    a catch |e| {
+        err = e;
+    };
+
+    b catch |e| {
+        if (err == null) {
+            err = e;
+        }
+    };
+
+    return err;
 }
