@@ -1,7 +1,5 @@
 .zig-cache/
 zig-out/
-.idea/
 zig-pkg/
-compile_commands.json
 .DS_Store
 .cache/

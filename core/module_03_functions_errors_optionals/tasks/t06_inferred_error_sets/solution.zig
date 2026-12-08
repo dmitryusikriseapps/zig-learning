@@ -1,35 +1,79 @@
 /// Returns `error.TooShort` for fewer than 8 bytes or `error.TooLong` for more than 64 bytes.
 pub fn checkLength(password: []const u8) !void {
-    _ = password;
-    @panic("TODO");
+    if (password.len < 8) {
+        return error.TooShort;
+    }
+
+    if (password.len > 64) {
+        return error.TooLong;
+    }
 }
 
 /// Returns `error.MissingDigit` when `password` contains no decimal digit.
 pub fn checkHasDigit(password: []const u8) !void {
-    _ = password;
-    @panic("TODO");
+    var has_digit = false;
+
+    for (password) |d| {
+        switch (d) {
+            '0'...'9' => has_digit = true,
+            else => {},
+        }
+    }
+
+    if (!has_digit) {
+        return error.MissingDigit;
+    }
 }
 
 /// Returns `error.MissingUppercase` when `password` contains no uppercase ASCII letter.
 pub fn checkHasUppercase(password: []const u8) !void {
-    _ = password;
-    @panic("TODO");
+    var has_uppercase = false;
+
+    for (password) |d| {
+        switch (d) {
+            'A'...'Z' => has_uppercase = true,
+            else => {},
+        }
+    }
+
+    if (!has_uppercase) {
+        return error.MissingUppercase;
+    }
 }
 
 /// Returns `error.ContainsSpace` when `password` contains a space.
 pub fn checkNoSpaces(password: []const u8) !void {
-    _ = password;
-    @panic("TODO");
+    for (password) |d| {
+        if (d == ' ') {
+            return error.ContainsSpace;
+        }
+    }
 }
 
 /// Runs every check in order and returns the first error.
 pub fn validatePassword(password: []const u8) !void {
-    _ = password;
-    @panic("TODO");
+    try checkLength(password);
+    try checkHasDigit(password);
+    try checkHasUppercase(password);
+    try checkNoSpaces(password);
 }
 
 /// Returns how many of the four checks fail.
 pub fn countFailures(password: []const u8) u3 {
-    _ = password;
-    @panic("TODO");
+    var count: u3 = 0;
+
+    checkLength(password) catch {
+        count += 1;
+    };
+    checkHasDigit(password) catch {
+        count += 1;
+    };
+    checkHasUppercase(password) catch {
+        count += 1;
+    };
+    checkNoSpaces(password) catch {
+        count += 1;
+    };
+
+    return count;
 }
