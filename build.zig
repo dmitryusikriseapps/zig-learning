@@ -10,6 +10,12 @@ const Translator = @import("translate_c").Translator;
 /// A task folder may contain `c/`: its `*.c` files are compiled into the task
 /// test, `c/` is an include path, libc is linked, and `c/api.h` is translated
 /// with translate-c and importable as `@import("c")`.
+///
+/// Every task test can `@import("task_env")`, which provides `zig_exe`, the
+/// absolute path of the running Zig compiler, and `task_dir`, the absolute path
+/// of the task folder. Tests use them to run `zig build` or `zig test` on the
+/// files of a task's `project/` folder. Zig cannot see those files as inputs of
+/// the test, so the tests of a task with a `project/` folder are never cached.
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
@@ -59,14 +65,37 @@ pub fn build(b: *std.Build) void {
             });
             addCSources(b, root_module, task_path, target, optimize);
 
+            const task_env = b.addOptions();
+            task_env.addOption([]const u8, "zig_exe", b.graph.zig_exe);
+            task_env.addOption([]const u8, "task_dir", absolutePath(b, task_path));
+            root_module.addOptions("task_env", task_env);
+
             const task_test = b.addTest(.{
                 .name = b.fmt("{s}-{s}", .{ module.name, task.name }),
                 .root_module = root_module,
             });
             check_step.dependOn(&task_test.step);
-            test_step.dependOn(&b.addRunArtifact(task_test).step);
+            const run_test = b.addRunArtifact(task_test);
+            run_test.has_side_effects = hasProject(b, task_path);
+            test_step.dependOn(&run_test.step);
         }
     }
+}
+
+/// Returns the absolute path of `sub_path`, which is relative to the build root.
+fn absolutePath(b: *std.Build, sub_path: []const u8) []const u8 {
+    const io = b.graph.io;
+    const root_relative = b.root.joinString(b.allocator, sub_path) catch @panic("OOM");
+    return b.root.root_dir.handle.realPathFileAlloc(io, root_relative, b.allocator) catch |err|
+        std.debug.panic("failed to resolve {s}: {t}", .{ sub_path, err });
+}
+
+/// Returns whether the task folder at `task_path` contains a `project/` folder.
+fn hasProject(b: *std.Build, task_path: []const u8) bool {
+    const io = b.graph.io;
+    var project_dir = b.root.openDir(io, b.fmt("{s}/project", .{task_path}), .{}) catch return false;
+    project_dir.close(io);
+    return true;
 }
 
 /// Adds the C sources, include path, libc and translated `c/api.h` of a task's

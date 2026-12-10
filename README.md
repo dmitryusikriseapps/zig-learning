@@ -40,7 +40,12 @@ core/
         solution.zig        # stub to implement
         solution_test.zig   # tests
         c/                  # optional: C sources (*.c) and api.h, imported as @import("c")
+        project/            # optional: a separate Zig project that the tests build and run
 ```
+
+Tests can `@import("task_env")` for `zig_exe`, the path of the running Zig compiler, and `task_dir`,
+the absolute path of the task folder. Tests of a task with a `project/` folder run `zig build` or
+`zig test` on it and are never cached, since Zig cannot track the project files as test inputs.
 
 ## Workflow
 
