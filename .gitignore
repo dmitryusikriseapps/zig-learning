@@ -3,3 +3,5 @@ zig-out/
 zig-pkg/
 .DS_Store
 .cache/
+__pycache__/
+core/cheatsheet.html
