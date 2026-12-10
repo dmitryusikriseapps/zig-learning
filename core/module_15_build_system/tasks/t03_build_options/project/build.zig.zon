@@ -1,0 +1,11 @@
+.{
+    .name = .banner,
+    .version = "0.1.0",
+    .fingerprint = 0x6f9db8e73bf4218e,
+    .minimum_zig_version = "0.17.1",
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}

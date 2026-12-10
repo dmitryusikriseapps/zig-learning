@@ -1,0 +1,14 @@
+.{
+    .name = .calc,
+    .version = "1.4.0",
+    .fingerprint = 0x5c3132afcfc2e14c,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        // TODO: declare the local package in deps/ as a path dependency.
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}
