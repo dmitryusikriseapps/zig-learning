@@ -1,0 +1,14 @@
+.{
+    .name = .convert,
+    .version = "0.1.0",
+    .fingerprint = 0xb2bba57f37c01b4f,
+    .minimum_zig_version = "0.17.1",
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "c",
+        "data",
+        "src",
+        "tools",
+    },
+}

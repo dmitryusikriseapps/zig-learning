@@ -53,3 +53,33 @@ pub fn splitAt(comptime T: type, items: []const T, index: usize) @Tuple(&.{ []co
     _ = index;
     @panic("TODO");
 }
+
+/// Returns the name of the pointer type with `size`, element type `T`, constness, alignment and sentinel.
+pub fn pointerTypeName(
+    comptime size: std.lang.Type.Pointer.Size,
+    comptime T: type,
+    comptime is_const: bool,
+    comptime alignment: ?usize,
+    comptime sentinel: ?T,
+) []const u8 {
+    _ = size;
+    _ = is_const;
+    _ = alignment;
+    _ = sentinel;
+    @panic("TODO");
+}
+
+/// Returns the `T` stored in native byte order at `bytes[offset..]`, which need not be aligned.
+pub fn readUnaligned(comptime T: type, bytes: []const u8, offset: usize) T {
+    _ = bytes;
+    _ = offset;
+    @panic("TODO");
+}
+
+/// Calls the function `funcs[index]` with the elements of `args`, or returns `null` when `index` is out of range.
+pub fn callTable(comptime T: type, comptime arity: usize, comptime funcs: anytype, index: usize, args: [arity]T) ?T {
+    _ = funcs;
+    _ = index;
+    _ = args;
+    @panic("TODO");
+}

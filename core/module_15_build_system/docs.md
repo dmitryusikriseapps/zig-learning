@@ -1,0 +1,40 @@
+# Module 15: Build System
+
+## Read Before
+
+- [Zig Build System](https://ziglang.org/documentation/0.17.1/#Zig-Build-System)
+- [Compilation Model](https://ziglang.org/documentation/0.17.1/#Compilation-Model)
+- [@import](https://ziglang.org/documentation/0.17.1/#import)
+- [Compile Variables](https://ziglang.org/documentation/0.17.1/#Compile-Variables)
+- [@embedFile](https://ziglang.org/documentation/0.17.1/#embedFile)
+- [Targets](https://ziglang.org/documentation/0.17.1/#Targets)
+- [WebAssembly](https://ziglang.org/documentation/0.17.1/#WebAssembly)
+- [std.Build](https://ziglang.org/documentation/0.17.1/std/#std.Build)
+- [std.Build.Module](https://ziglang.org/documentation/0.17.1/std/#std.Build.Module)
+- [std.Build.Step](https://ziglang.org/documentation/0.17.1/std/#std.Build.Step)
+- [std.zon](https://ziglang.org/documentation/0.17.1/std/#std.zon)
+- [Style Guide](https://ziglang.org/documentation/0.17.1/#Style-Guide)
+
+## Reference While Coding
+
+- [Optimization Mode](https://ziglang.org/documentation/0.17.1/#Optimization-Mode)
+- [Detecting Test Build](https://ziglang.org/documentation/0.17.1/#Detecting-Test-Build)
+- [Single Threaded Builds](https://ziglang.org/documentation/0.17.1/#Single-Threaded-Builds)
+- [Result Types](https://ziglang.org/documentation/0.17.1/#Result-Types)
+- [@setEvalBranchQuota](https://ziglang.org/documentation/0.17.1/#setEvalBranchQuota)
+- [@compileError](https://ziglang.org/documentation/0.17.1/#compileError)
+- [Mixing Object Files](https://ziglang.org/documentation/0.17.1/#Mixing-Object-Files)
+- [Freestanding](https://ziglang.org/documentation/0.17.1/#Freestanding)
+- [std.Build.Step.Compile](https://ziglang.org/documentation/0.17.1/std/#std.Build.Step.Compile)
+- [std.Build.Step.Run](https://ziglang.org/documentation/0.17.1/std/#std.Build.Step.Run)
+- [std.Build.Step.Options](https://ziglang.org/documentation/0.17.1/std/#std.Build.Step.Options)
+- [std.Build.Step.WriteFile](https://ziglang.org/documentation/0.17.1/std/#std.Build.Step.WriteFile)
+- [std.Build.Step.InstallArtifact](https://ziglang.org/documentation/0.17.1/std/#std.Build.Step.InstallArtifact)
+- [std.Build.LazyPath](https://ziglang.org/documentation/0.17.1/std/#std.Build.LazyPath)
+- [std.Build.Dependency](https://ziglang.org/documentation/0.17.1/std/#std.Build.Dependency)
+- [std.Build.ResolvedTarget](https://ziglang.org/documentation/0.17.1/std/#std.Build.ResolvedTarget)
+- [std.Target](https://ziglang.org/documentation/0.17.1/std/#std.Target)
+- [std.Target.Query](https://ziglang.org/documentation/0.17.1/std/#std.Target.Query)
+- [std.zon.parse](https://ziglang.org/documentation/0.17.1/std/#std.zon.parse)
+- [std.zon.stringify](https://ziglang.org/documentation/0.17.1/std/#std.zon.stringify)
+- [std.hash.Crc32](https://ziglang.org/documentation/0.17.1/std/#std.hash.Crc32)

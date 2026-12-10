@@ -1,0 +1,11 @@
+.{
+    .name = .mathlib,
+    .version = "1.2.0",
+    .fingerprint = 0x102b55991cfa5865,
+    .minimum_zig_version = "0.17.1",
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}

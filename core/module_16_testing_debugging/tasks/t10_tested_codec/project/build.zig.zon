@@ -1,0 +1,12 @@
+.{
+    .name = .tested_codec,
+    .version = "0.0.0",
+    .fingerprint = 0xe939b0e3b0f1a349,
+    .minimum_zig_version = "0.17.1",
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "mutants",
+        "tests.zig",
+    },
+}

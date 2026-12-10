@@ -1,0 +1,6 @@
+.{
+    .name = "service",
+    .port = 8080,
+    .tags = .{ "default", "local" },
+    .output = .{ .file = "service.log" },
+}

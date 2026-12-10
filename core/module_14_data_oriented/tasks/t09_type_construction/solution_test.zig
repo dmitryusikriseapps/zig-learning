@@ -116,3 +116,90 @@ test "splitAt limits the index to the length" {
     const empty_left, const empty_right = solution.splitAt(i32, &.{}, 1);
     try std.testing.expectEqual(@as(usize, 0), empty_left.len + empty_right.len);
 }
+
+test "pointerTypeName builds single-item and C pointers" {
+    try std.testing.expectEqualStrings("*u32", solution.pointerTypeName(.one, u32, false, null, null));
+    try std.testing.expectEqualStrings("*const u32", solution.pointerTypeName(.one, u32, true, null, null));
+    try std.testing.expectEqualStrings("*align(1) const u32", solution.pointerTypeName(.one, u32, true, 1, null));
+    try std.testing.expectEqualStrings("[*c]u8", solution.pointerTypeName(.c, u8, false, null, null));
+    try std.testing.expectEqualStrings("[*c]const u8", solution.pointerTypeName(.c, u8, true, null, null));
+}
+
+test "pointerTypeName keeps an explicit natural alignment" {
+    try std.testing.expectEqualStrings("*align(4) u32", solution.pointerTypeName(.one, u32, false, 4, null));
+    try std.testing.expectEqualStrings("[]align(16) const f32", solution.pointerTypeName(.slice, f32, true, 16, null));
+}
+
+test "pointerTypeName builds many-item pointers and slices with sentinels" {
+    try std.testing.expectEqualStrings("[*]i16", solution.pointerTypeName(.many, i16, false, null, null));
+    try std.testing.expectEqualStrings("[*:0]const u8", solution.pointerTypeName(.many, u8, true, null, 0));
+    try std.testing.expectEqualStrings("[]i32", solution.pointerTypeName(.slice, i32, false, null, null));
+    try std.testing.expectEqualStrings("[:0]const u8", solution.pointerTypeName(.slice, u8, true, null, 0));
+    try std.testing.expectEqualStrings("[:65535]align(8) u16", solution.pointerTypeName(.slice, u16, false, 8, 0xFFFF));
+}
+
+const native = @import("builtin").cpu.arch.endian();
+
+test "readUnaligned reads integers at any offset" {
+    const bytes: [16]u8 align(8) = .{ 0xAA, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F };
+    try std.testing.expectEqual(std.mem.readInt(u32, bytes[1..5], native), solution.readUnaligned(u32, &bytes, 1));
+    try std.testing.expectEqual(std.mem.readInt(u16, bytes[3..5], native), solution.readUnaligned(u16, &bytes, 3));
+    try std.testing.expectEqual(std.mem.readInt(u64, bytes[5..13], native), solution.readUnaligned(u64, &bytes, 5));
+    try std.testing.expectEqual(std.mem.readInt(i32, bytes[12..16], native), solution.readUnaligned(i32, &bytes, 12));
+    try std.testing.expectEqual(@as(u8, 0xAA), solution.readUnaligned(u8, &bytes, 0));
+}
+
+test "readUnaligned reads floats and extern structs" {
+    var bytes: [16]u8 align(8) = @splat(0);
+    std.mem.writeInt(u32, bytes[3..7], @bitCast(@as(f32, -1.5)), native);
+    try std.testing.expectEqual(@as(f32, -1.5), solution.readUnaligned(f32, &bytes, 3));
+
+    const Pair = extern struct { a: u16, b: u16 };
+    std.mem.writeInt(u16, bytes[9..11], 0x1234, native);
+    std.mem.writeInt(u16, bytes[11..13], 0xBEEF, native);
+    try std.testing.expectEqual(Pair{ .a = 0x1234, .b = 0xBEEF }, solution.readUnaligned(Pair, &bytes, 9));
+}
+
+fn add(a: i32, b: i32) i32 {
+    return a + b;
+}
+
+fn sub(a: i32, b: i32) i32 {
+    return a - b;
+}
+
+fn mul(a: i32, b: i32) i32 {
+    return a * b;
+}
+
+fn answer() u8 {
+    return 42;
+}
+
+fn negate(a: i64) i64 {
+    return -a;
+}
+
+fn weighted(a: f32, b: f32, c: f32) f32 {
+    return a + 2 * b + 3 * c;
+}
+
+test "callTable calls the function at a runtime index" {
+    const expected = [_]i32{ 9, 3, 18 };
+    for (expected, 0..) |result, index| {
+        try std.testing.expectEqual(@as(?i32, result), solution.callTable(i32, 2, .{ add, sub, mul }, index, .{ 6, 3 }));
+    }
+    try std.testing.expectEqual(@as(?i32, -3), solution.callTable(i32, 2, .{ add, sub, mul }, 1, .{ 3, 6 }));
+}
+
+test "callTable supports any arity" {
+    try std.testing.expectEqual(@as(?u8, 42), solution.callTable(u8, 0, .{answer}, 0, .{}));
+    try std.testing.expectEqual(@as(?i64, -7), solution.callTable(i64, 1, .{negate}, 0, .{7}));
+    try std.testing.expectEqual(@as(?f32, 14), solution.callTable(f32, 3, .{weighted}, 0, .{ 1, 2, 3 }));
+}
+
+test "callTable returns null for an index out of range" {
+    try std.testing.expectEqual(@as(?i32, null), solution.callTable(i32, 2, .{ add, sub, mul }, 3, .{ 6, 3 }));
+    try std.testing.expectEqual(@as(?i32, null), solution.callTable(i32, 2, .{ add, sub, mul }, std.math.maxInt(usize), .{ 6, 3 }));
+    try std.testing.expectEqual(@as(?i64, null), solution.callTable(i64, 1, .{}, 0, .{7}));
+}
