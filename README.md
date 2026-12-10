@@ -107,3 +107,12 @@ one:
 ```sh
 /zig-cheatsheet 01    # writes core/module_01_basics/cheatsheet.md
 ```
+
+All existing module cheat sheets combine into one minimal HTML page, `core/cheatsheet.html`, with
+the same content. The page is generated and not tracked in git, so build it after cloning. The skill
+in `.claude/skills/zig-cheatsheet-html/` rebuilds it; the script runs on its own too:
+
+```sh
+/zig-cheatsheet-html                                  # rebuilds core/cheatsheet.html
+python3 .claude/skills/zig-cheatsheet-html/build.py   # the same, without Claude Code
+```

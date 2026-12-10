@@ -29,37 +29,47 @@ pub const StatusCode = enum(u16) {
 
     /// Returns the status for `value`, named or not.
     pub fn fromCode(value: u16) StatusCode {
-        _ = value;
-        @panic("TODO");
+        return @fromBackingInt(value);
     }
 
     /// Returns the numeric code.
     pub fn code(self: StatusCode) u16 {
-        _ = self;
-        @panic("TODO");
+        return @backingInt(self);
     }
 
     /// Returns whether `self` is one of the named tags.
     pub fn isKnown(self: StatusCode) bool {
-        _ = self;
-        @panic("TODO");
+        return switch (self) {
+            _ => false,
+            else => true,
+        };
     }
 
     /// Returns the class of the numeric code.
     pub fn class(self: StatusCode) Class {
-        _ = self;
-        @panic("TODO");
+        return switch (self.code()) {
+            100...199 => .informational,
+            200...299 => .success,
+            300...399 => .redirection,
+            400...499 => .client_error,
+            500...599 => .server_error,
+            else => .invalid,
+        };
     }
 
     /// Returns whether the class is `client_error` or `server_error`.
     pub fn isError(self: StatusCode) bool {
-        _ = self;
-        @panic("TODO");
+        return switch (self.class()) {
+            .client_error, .server_error => true,
+            else => false,
+        };
     }
 
     /// Returns `true` only for `too_many_requests`, `service_unavailable` and `gateway_timeout`.
     pub fn isRetryable(self: StatusCode) bool {
-        _ = self;
-        @panic("TODO");
+        return switch (self) {
+            .too_many_requests, .service_unavailable, .gateway_timeout => true,
+            else => false,
+        };
     }
 };
