@@ -53,10 +53,12 @@ the absolute path of the task folder. Tests of a task with a `project/` folder r
 
 1. Read the module's `docs.md`.
 2. Open a task's `README.md`.
-3. Replace every `@panic("TODO")` in `solution.zig` with an implementation.
+3. Replace every `@panic("TODO")` in `solution.zig` with an implementation. In a task with a
+   `project/` folder, complete the project files its `README.md` names instead (for example
+   `project/build.zig`); some of these tasks have no `solution.zig`.
 4. Run the task's tests until they pass.
 
-Unsolved tasks fail with a `TODO` panic.
+Unsolved tasks fail with a `TODO` panic or a failing assertion.
 
 ## Usage
 
