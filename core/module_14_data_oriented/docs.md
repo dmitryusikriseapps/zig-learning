@@ -11,6 +11,10 @@
 - [@Enum](https://ziglang.org/documentation/0.17.1/#Enum)
 - [@Union](https://ziglang.org/documentation/0.17.1/#Union)
 - [@Tuple](https://ziglang.org/documentation/0.17.1/#Tuple)
+- [@Pointer](https://ziglang.org/documentation/0.17.1/#Pointer)
+- [@Fn](https://ziglang.org/documentation/0.17.1/#Fn)
+- [Zero Bit Types](https://ziglang.org/documentation/0.17.1/#Zero-Bit-Types)
+- [void](https://ziglang.org/documentation/0.17.1/#void)
 - [std.MultiArrayList](https://ziglang.org/documentation/0.17.1/std/#std.MultiArrayList)
 - [Style Guide](https://ziglang.org/documentation/0.17.1/#Style-Guide)
 
@@ -37,3 +41,4 @@
 - [std.debug.assert](https://ziglang.org/documentation/0.17.1/std/#std.debug.assert)
 - [std.ArrayList](https://ziglang.org/documentation/0.17.1/std/#std.ArrayList)
 - [std.bit_set](https://ziglang.org/documentation/0.17.1/std/#std.bit_set)
+- [std.array_hash_map.Auto](https://ziglang.org/documentation/0.17.1/std/#std.array_hash_map.Auto)
