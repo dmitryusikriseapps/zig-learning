@@ -1,0 +1,11 @@
+.{
+    .name = .build_test_step,
+    .version = "0.0.0",
+    .fingerprint = 0xff4223a021a4f249,
+    .minimum_zig_version = "0.17.1",
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}
