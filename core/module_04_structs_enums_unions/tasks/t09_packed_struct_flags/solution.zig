@@ -27,42 +27,51 @@ pub const Mode = packed struct(u9) {
 
     /// Returns the mode with the bit pattern `bits`.
     pub fn fromBits(bits: u9) Mode {
-        _ = bits;
-        @panic("TODO");
+        return @fromBackingInt(bits);
     }
 
     /// Returns the bit pattern of `self`.
     pub fn toBits(self: Mode) u9 {
-        _ = self;
-        @panic("TODO");
+        return @backingInt(self);
     }
 
     /// Returns the permissions of `who`.
     pub fn get(self: Mode, who: Who) Rwx {
-        _ = self;
-        _ = who;
-        @panic("TODO");
+        return switch (who) {
+            .owner => self.owner,
+            .group => self.group,
+            .other => self.other,
+        };
     }
 
     /// Replaces the permissions of `who`.
     pub fn set(self: *Mode, who: Who, rwx: Rwx) void {
-        _ = self;
-        _ = who;
-        _ = rwx;
-        @panic("TODO");
+        switch (who) {
+            .owner => self.owner = rwx,
+            .group => self.group = rwx,
+            .other => self.other = rwx,
+        }
     }
 
     /// Returns whether `who` has `access`.
     pub fn allows(self: Mode, who: Who, access: Access) bool {
-        _ = self;
-        _ = who;
-        _ = access;
-        @panic("TODO");
+        const rwx = self.get(who);
+
+        return switch (access) {
+            .read => rwx.read,
+            .write => rwx.write,
+            .execute => rwx.execute,
+        };
     }
 
     /// Returns a copy of `self` with every write bit cleared.
     pub fn withoutWrite(self: Mode) Mode {
-        _ = self;
-        @panic("TODO");
+        var self_copy = self;
+
+        self_copy.other.write = false;
+        self_copy.group.write = false;
+        self_copy.owner.write = false;
+
+        return self_copy;
     }
 };

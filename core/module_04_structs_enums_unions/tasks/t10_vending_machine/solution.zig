@@ -7,8 +7,7 @@ pub const Coin = enum(u8) {
 
     /// Returns the value of the coin in cents.
     pub fn cents(self: Coin) u8 {
-        _ = self;
-        @panic("TODO");
+        return @backingInt(self);
     }
 };
 
@@ -20,8 +19,11 @@ pub const Product = enum {
 
     /// Returns the price in cents.
     pub fn price(self: Product) u16 {
-        _ = self;
-        @panic("TODO");
+        return switch (self) {
+            .cola => 125,
+            .chips => 75,
+            .candy => 60,
+        };
     }
 };
 
@@ -67,29 +69,85 @@ pub const Machine = struct {
 
     /// Returns the stock of `product`.
     pub fn stockOf(self: Machine, product: Product) u8 {
-        _ = self;
-        _ = product;
-        @panic("TODO");
+        return switch (product) {
+            .cola => self.stock.cola,
+            .chips => self.stock.chips,
+            .candy => self.stock.candy,
+        };
     }
 
     /// Adds `amount` to the stock of `product`, clamped to `255`.
     pub fn restock(self: *Machine, product: Product, amount: u8) void {
-        _ = self;
-        _ = product;
-        _ = amount;
-        @panic("TODO");
+        switch (product) {
+            .cola => self.stock.cola +|= amount,
+            .chips => self.stock.chips +|= amount,
+            .candy => self.stock.candy +|= amount,
+        }
     }
 
     /// Applies `event` and returns its outcome.
     pub fn handle(self: *Machine, event: Event) Error!Outcome {
-        _ = self;
-        _ = event;
-        @panic("TODO");
+        return switch (event) {
+            .insert => |coin| blk: {
+                const updated_credit = self.credit +| coin.cents();
+
+                if (updated_credit > max_credit) {
+                    break :blk Error.CreditLimitExceeded;
+                }
+
+                self.credit = updated_credit;
+
+                break :blk .{
+                    .credit = updated_credit,
+                };
+            },
+            .select => |product| blk: {
+                switch (product) {
+                    .cola => if (self.stock.cola == 0) break :blk Error.SoldOut,
+                    .chips => if (self.stock.chips == 0) break :blk Error.SoldOut,
+                    .candy => if (self.stock.candy == 0) break :blk Error.SoldOut,
+                }
+
+                if (self.credit < product.price()) {
+                    break :blk Error.InsufficientCredit;
+                }
+
+                switch (product) {
+                    .cola => self.stock.cola -= 1,
+                    .chips => self.stock.chips -= 1,
+                    .candy => self.stock.candy -= 1,
+                }
+
+                const change = self.credit - product.price();
+
+                self.revenue += product.price();
+                self.sold += 1;
+                self.credit = 0;
+
+                break :blk .{
+                    .dispensed = .{
+                        .product = product,
+                        .change = change,
+                    },
+                };
+            },
+            .cancel => blk: {
+                const last_credit = self.credit;
+
+                self.credit = 0;
+
+                break :blk .{
+                    .refund = last_credit,
+                };
+            },
+        };
     }
 
     /// Returns `revenue` and `sold`.
     pub fn totals(self: Machine) struct { u32, u16 } {
-        _ = self;
-        @panic("TODO");
+        return .{
+            self.revenue,
+            self.sold,
+        };
     }
 };
